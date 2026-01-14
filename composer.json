@@ -1,0 +1,28 @@
+{
+    "name": "vendor/gestion-stands",
+    "description": "A Laravel package for managing stands/zones with database tables and backend",
+    "type": "library",
+    "license": "MIT",
+    "autoload": {
+        "psr-4": {
+            "Vendor\\GestionStands\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Your Name",
+            "email": "your@email.com"
+        }
+    ],
+    "require": {
+        "php": "^8.0",
+        "laravel/framework": "^9.0|^10.0|^11.0"
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Vendor\\GestionStands\\GestionStandsServiceProvider"
+            ]
+        }
+    }
+}
