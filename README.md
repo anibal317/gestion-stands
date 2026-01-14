@@ -23,4 +23,9 @@ Para el frontend, ejecuta el proyecto zones por separado y configura la API base
 
 ## Configuración
 
-Edita `config/gestion-stands.php` para cambiar la URL base de la API si es necesario.
+Edita `config/gestion-stands.php` para cambiar la URL base de la API y los middleware de protección. Por defecto, usa `['auth']` para requerir autenticación.
+
+Ejemplo para permisos específicos:
+```php
+'middleware' => ['auth', 'can:manage-stands'],
+```

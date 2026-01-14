@@ -6,7 +6,9 @@ use Vendor\GestionStands\Controllers\ZonaController;
 use Vendor\GestionStands\Controllers\ReservaController;
 use Vendor\GestionStands\Controllers\ZonesController;
 
-Route::prefix('api')->group(function () {
+$middleware = config('gestion-stands.middleware', []);
+
+Route::middleware($middleware)->prefix('api')->group(function () {
     // API routes for planos
     Route::apiResource('planos', PlanoController::class);
     Route::put('planos/{plano}/predeterminado', [PlanoController::class, 'setPredeterminado']);
@@ -22,4 +24,4 @@ Route::prefix('api')->group(function () {
 });
 
 // Route for zones page
-Route::get('/zones', [ZonesController::class, 'index']);
+Route::middleware($middleware)->get('/zones', [ZonesController::class, 'index']);
